@@ -33,3 +33,17 @@ This can be helpful for:
 - Inspecting database state during development
 - Testing queries before implementing them in Rust
 - Debugging data-related issues
+
+## Building the Community Edition Docker Image
+
+The community edition image is built from the root `Dockerfile` using the `build` job in `.github/workflows/docker-image.yml`.
+
+To build locally without the enterprise (`windmill-ee-private`) repository, you must exclude the `private` feature flag — it requires EE source code that is not available in the open-source repo.
+
+```bash
+docker build \
+  --build-arg features="embedding,parquet,openidconnect,jemalloc,license,http_trigger,zip,oauth2,dind,postgres_trigger,mqtt_trigger,websocket,smtp,native_trigger,static_frontend,agent_worker_server,all_languages,deno_core,mcp,bedrock" \
+  -t windmill:latest .
+```
+
+The upstream CI uses the same features list with `private` appended. When building from a fork without EE source, omit `private` to avoid compilation errors from missing enterprise modules.
